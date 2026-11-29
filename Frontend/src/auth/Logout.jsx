@@ -7,7 +7,7 @@ const Logout = () => {
 
     const handleLogout = () => {
         alert('Logged out successfully');
-        navigate('/signup');
+        navigate('/');
     };
 
     return (

@@ -9,11 +9,15 @@ import Logout from './auth/Logout';
 import AllIssues from './pages/AllIssues';
 import PriorityIssues from './pages/PriorityIssues';
 import ReportIssue from './pages/ReportIssue';
+import TrackComplaints from './pages/TrackComplaints';
+import Notifications from './pages/Notifications';
+import Profile from './pages/Profile';
 const App=() =>{
     return (
         <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/signup" element={<Signup />} />
+           
+            <Route path="/" element={<Signup />} />
+             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/departments" element={<DepartmentManagement />} />
             <Route path="/categories" element={<IssueCategories />} />
             <Route path="/settings" element={<Settings />} />
@@ -21,6 +25,10 @@ const App=() =>{
             <Route path="/issues" element={<AllIssues />} />
             <Route path="/priority" element={<PriorityIssues />} />
             <Route path="/report" element={<ReportIssue />} />
+            <Route path="/track" element={<TrackComplaints />} />\
+            
+            <Route path="/notifications" element={<Notifications />} />
+            <Route path="/profile" element={<Profile />} />
         </Routes>
     );
 }

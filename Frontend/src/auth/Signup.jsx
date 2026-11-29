@@ -1,7 +1,11 @@
+
 import { useState } from 'react';
 import './Signup.css';
+import { useNavigate } from 'react-router-dom';
 
 function Signup() {
+
+    const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
         fullName: '',
@@ -40,6 +44,8 @@ function Signup() {
 
         console.log(formData);
         alert('Registration successful!');
+
+        navigate('/dashboard');
     };
 
     return (

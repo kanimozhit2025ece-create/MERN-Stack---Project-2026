@@ -1,0 +1,33 @@
+
+.notification-page {
+    padding: 25px;
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+.notification-page h1 {
+    color: #172554;
+}
+
+.notification-page p {
+    color: #64748b;
+}
+
+.notification {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.notification h3 {
+    color: #1d4ed8;
+}
+
+.notification p {
+    color: #475569;
+}
+
+.notification small {
+    color: #94a3b8;
+}
