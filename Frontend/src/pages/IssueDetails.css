@@ -1,0 +1,45 @@
+
+.details-page {
+    padding: 25px;
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+.details-page h1 {
+    color: #172554;
+}
+
+.details-card {
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 8px;
+    max-width: 600px;
+}
+
+.details-card h2 {
+    color: #1d4ed8;
+}
+
+.details-card p {
+    color: #475569;
+    margin: 18px 0;
+}
+
+.details-card button,
+.details-page button {
+    background: blue;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.datails- button {
+    padding: 8px 12px;
+    border: none;
+    background: #1c52c5;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}

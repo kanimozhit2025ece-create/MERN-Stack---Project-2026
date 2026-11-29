@@ -12,6 +12,7 @@ import ReportIssue from './pages/ReportIssue';
 import TrackComplaints from './pages/TrackComplaints';
 import Notifications from './pages/Notifications';
 import Profile from './pages/Profile';
+import IssueDetails from './pages/IssueDetails';
 const App=() =>{
     return (
         <Routes>
@@ -26,7 +27,7 @@ const App=() =>{
             <Route path="/priority" element={<PriorityIssues />} />
             <Route path="/report" element={<ReportIssue />} />
             <Route path="/track" element={<TrackComplaints />} />\
-            
+            <Route path="/issue-details" element={<IssueDetails />} />
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/profile" element={<Profile />} />
         </Routes>

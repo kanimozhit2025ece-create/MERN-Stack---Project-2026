@@ -18,7 +18,7 @@ const IssueCard=({ title, location, category, priority, status })=> {
             <div className="issue-footer">
                 <p>Status: {status}</p>
 
-                <button>View Details</button>
+                
             </div>
 
         </div>
