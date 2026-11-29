@@ -1,0 +1,29 @@
+
+.priority-page {
+    padding: 25px;
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+.priority-page h1 {
+    color: #172554;
+}
+
+.priority-page p {
+    color: #64748b;
+}
+
+.priority-issue {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.priority-issue h3 {
+    color: #dc2626;
+}
+
+.priority-issue p {
+    color: #475569;
+}

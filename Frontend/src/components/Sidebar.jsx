@@ -1,24 +1,26 @@
-const Sidebar=() =>{
 
+import { Link } from 'react-router-dom';
+import './Sidebar.css';
+
+
+const Sidebar = () => {
     return (
         <aside className="sidebar">
 
             <h3>MAIN MENU</h3>
 
             <ul>
-                <li className="active">Dashboard</li>
-                <li>Report an Issue</li>
-                <li>All Issues</li>
-                <li>Priority Issues</li>
-                <li>Track Complaints</li>
-                <li>Notifications</li>
-                <li>Profile</li>
+               
+                <li><Link to="/report">Report an Issue</Link></li>
+                <li><Link to="/issues">All Issues</Link></li>
+                <li><Link to="/priority">Priority Issues</Link></li>
+                <li><Link to="/track">Track Complaints</Link></li>
+                <li><Link to="/notifications">Notifications</Link></li>
+                <li><Link to="/profile">Profile</Link></li>
             </ul>
-
-           
 
         </aside>
     );
-}
+};
 
 export default Sidebar;

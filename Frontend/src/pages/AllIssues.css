@@ -1,0 +1,29 @@
+
+.all-issues {
+    padding: 25px;
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+.all-issues h1 {
+    color: #172554;
+}
+
+.all-issues p {
+    color: #64748b;
+}
+
+.issue {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.issue h3 {
+    color: #172554;
+}
+
+.issue p {
+    color: #475569;
+}
