@@ -13,6 +13,7 @@ import TrackComplaints from './pages/TrackComplaints';
 import Notifications from './pages/Notifications';
 import Profile from './pages/Profile';
 import IssueDetails from './pages/IssueDetails';
+import IssueApi from './components/IssueApi';
 const App=() =>{
     return (
         <Routes>
@@ -29,6 +30,7 @@ const App=() =>{
             <Route path="/track" element={<TrackComplaints />} />\
             <Route path="/issue-details" element={<IssueDetails />} />
             <Route path="/notifications" element={<Notifications />} />
+            <Route path="/issue-api" element={<IssueApi />} />
             <Route path="/profile" element={<Profile />} />
         </Routes>
     );

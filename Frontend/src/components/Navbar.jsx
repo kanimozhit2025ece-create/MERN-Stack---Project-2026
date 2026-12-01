@@ -14,6 +14,7 @@ const Navbar = () => {
                 <Link to="/categories">Issue Categories</Link>
                 <Link to="/settings">Settings</Link>
                 <Link to="/logout">Logout</Link>
+                <Link to="/issue-api">Report Issue</Link>
             </div>
 
             <div className="nav-user">
