@@ -1,7 +1,9 @@
+
 import { Routes, Route } from 'react-router-dom';
 
 import Dashboard from './pages/Dashboard';
 import Signup from './auth/Signup';
+import Login from './auth/Login';
 import DepartmentManagement from './pages/DepartmentManagement';
 import IssueCategories from './pages/IssueCategories';
 import Settings from './pages/Settings';
@@ -14,12 +16,14 @@ import Notifications from './pages/Notifications';
 import Profile from './pages/Profile';
 import IssueDetails from './pages/IssueDetails';
 import IssueApi from './components/IssueApi';
-const App=() =>{
+
+const App = () => {
     return (
         <Routes>
-           
             <Route path="/" element={<Signup />} />
-             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/login" element={<Login />} />
+
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/departments" element={<DepartmentManagement />} />
             <Route path="/categories" element={<IssueCategories />} />
             <Route path="/settings" element={<Settings />} />
@@ -27,13 +31,13 @@ const App=() =>{
             <Route path="/issues" element={<AllIssues />} />
             <Route path="/priority" element={<PriorityIssues />} />
             <Route path="/report" element={<ReportIssue />} />
-            <Route path="/track" element={<TrackComplaints />} />\
+            <Route path="/track" element={<TrackComplaints />} />
             <Route path="/issue-details" element={<IssueDetails />} />
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/issue-api" element={<IssueApi />} />
             <Route path="/profile" element={<Profile />} />
         </Routes>
     );
-}
+};
 
 export default App;

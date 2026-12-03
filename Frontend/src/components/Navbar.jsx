@@ -1,6 +1,9 @@
+
 import { Link } from 'react-router-dom';
 
 const Navbar = () => {
+
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
 
     return (
         <nav className="navbar">
@@ -10,20 +13,28 @@ const Navbar = () => {
             </div>
 
             <div className="nav-menu">
-                <Link to="/departments">Department Management</Link>
-                <Link to="/categories">Issue Categories</Link>
-                <Link to="/settings">Settings</Link>
-                <Link to="/logout">Logout</Link>
-                <Link to="/issue-api">Report Issue</Link>
+                {isLoggedIn ? (
+                    <>
+                        <Link to="/departments">Department Management</Link>
+                        <Link to="/categories">Issue Categories</Link>
+                        <Link to="/settings">Settings</Link>
+                        <Link to="/issue-api">Report Issue</Link>
+                        <Link to="/logout">Logout</Link>
+                    </>
+                ) : (
+                    <>
+                        <Link to="/login">Login</Link>
+                        <Link to="/">Signup</Link>
+                    </>
+                )}
             </div>
 
-            <div className="nav-user">
-                <p>Welcome, User</p>
-
-                <div className="user-avatar">
-                    U
+            {isLoggedIn && (
+                <div className="nav-user">
+                    <p>Welcome, User</p>
+                    <div className="user-avatar">U</div>
                 </div>
-            </div>
+            )}
 
         </nav>
     );

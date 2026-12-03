@@ -6,7 +6,7 @@ import axios from 'axios';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react';
 import {
     Card,
     CardAction,
@@ -26,18 +26,27 @@ const IssueApi = () => {
 
     const API = `http://localhost:3010/issue/`;
 
+    const role = localStorage.getItem('role');
+    const isAdmin = role === 'admin';
+
     useEffect(() => {
         fetchApi();
     }, []);
 
     const fetchApi = async () => {
-        const res = await axios.get(API);
-        setIssues(res.data);
-    }
+        try {
+            const res = await axios.get(API, {
+                withCredentials: true
+            });
+            setIssues(res.data);
+        } catch (err) {
+            console.log(err.response?.data || err.message);
+        }
+    };
 
     const handleChange = (e) => {
         setTitle(e.target.value);
-    }
+    };
 
     const handleEdit = (issue) => {
         setTitle(issue.title);
@@ -46,150 +55,176 @@ const IssueApi = () => {
         setPriority(issue.priority);
         setDescription(issue.description);
         setEditing(issue._id);
-    }
+    };
 
     const handleDelete = async (id) => {
-        await axios.delete(`${API}${id}`);
-        fetchApi();
-    }
+        try {
+            await axios.delete(`${API}${id}`, {
+                withCredentials: true
+            });
+            fetchApi();
+        } catch (err) {
+            console.log(err.response?.data || err.message);
+        }
+    };
 
     const handleAddorEdit = async (e) => {
         e.preventDefault();
 
-        if (editing) {
-            await axios.put(`${API}${editing}`, {
-                title: title,
-                category: category,
-                location: location,
-                priority: priority,
-                description: description
-            });
-        } else {
-            await axios.post(API, {
-                title: title,
-                category: category,
-                location: location,
-                priority: priority,
-                description: description
-            });
-        }
+        try {
+            if (editing) {
+                await axios.put(`${API}${editing}`, {
+                    title: title,
+                    category: category,
+                    location: location,
+                    priority: priority,
+                    description: description
+                }, {
+                    withCredentials: true
+                });
+            } else {
+                await axios.post(API, {
+                    title: title,
+                    category: category,
+                    location: location,
+                    priority: priority,
+                    description: description
+                }, {
+                    withCredentials: true
+                });
+            }
 
-        fetchApi();
-        setEditing(false);
-        setTitle("");
-        setCategory("");
-        setLocation("");
-        setPriority("");
-        setDescription("");
-    }
+            fetchApi();
+            setEditing(false);
+            setTitle("");
+            setCategory("");
+            setLocation("");
+            setPriority("");
+            setDescription("");
+        } catch (err) {
+            console.log(err.response?.data || err.message);
+        }
+    };
 
     const handleStatus = async (issue) => {
-        await axios.put(`${API}${issue._id}`, {
-            status: issue.status === "Pending" ? "Resolved" : "Pending"
-        });
-        fetchApi();
-    }
+        try {
+            await axios.put(`${API}${issue._id}`, {
+                status: issue.status === "Pending" ? "Resolved" : "Pending"
+            }, {
+                withCredentials: true
+            });
 
-   
-return (
-    <div className="dashboard">
-        <Navbar />
+            fetchApi();
+        } catch (err) {
+            console.log(err.response?.data || err.message);
+        }
+    };
 
-        <div className="dashboard-layout">
-            <Sidebar />
+    return (
+        <div className="dashboard">
+            <Navbar />
 
-            <main className="dashboard-main">
+            <div className="dashboard-layout">
+                <Sidebar />
 
-                <div className="dashboard-heading">
-                    <h1>Report an Issue</h1>
-                    <p>Report Public Infrastructure Issues</p>
-                </div>
+                <main className="dashboard-main">
 
-                <form onSubmit={handleAddorEdit}>
-                    <Label>Title:</Label>
-                    <Input
-                        type="text"
-                        placeholder="Enter Issue Title"
-                        value={title}
-                        onChange={handleChange}
-                    />
+                    <div className="dashboard-heading">
+                        <h1>Report an Issue</h1>
+                        <p>Report Public Infrastructure Issues</p>
+                    </div>
 
-                    <Label>Category:</Label>
-                    <Input
-                        type="text"
-                        placeholder="Enter Category"
-                        value={category}
-                        onChange={(e) => setCategory(e.target.value)}
-                    />
+                    <form onSubmit={handleAddorEdit}>
+                        <Label>Title:</Label>
+                        <Input
+                            type="text"
+                            placeholder="Enter Issue Title"
+                            value={title}
+                            onChange={handleChange}
+                        />
 
-                    <Label>Location:</Label>
-                    <Input
-                        type="text"
-                        placeholder="Enter Location"
-                        value={location}
-                        onChange={(e) => setLocation(e.target.value)}
-                    />
+                        <Label>Category:</Label>
+                        <Input
+                            type="text"
+                            placeholder="Enter Category"
+                            value={category}
+                            onChange={(e) => setCategory(e.target.value)}
+                        />
 
-                    <Label>Priority:</Label>
-                    <Input
-                        type="text"
-                        placeholder="Enter Priority"
-                        value={priority}
-                        onChange={(e) => setPriority(e.target.value)}
-                    />
+                        <Label>Location:</Label>
+                        <Input
+                            type="text"
+                            placeholder="Enter Location"
+                            value={location}
+                            onChange={(e) => setLocation(e.target.value)}
+                        />
 
-                    <Label>Description:</Label>
-                    <Input
-                        type="text"
-                        placeholder="Enter Description"
-                        value={description}
-                        onChange={(e) => setDescription(e.target.value)}
-                    />
+                        <Label>Priority:</Label>
+                        <Input
+                            type="text"
+                            placeholder="Enter Priority"
+                            value={priority}
+                            onChange={(e) => setPriority(e.target.value)}
+                        />
 
-                    <Button type="submit" variant="destructive">
-                        {editing ? "Update" : "Add"}
-                    </Button>
-                </form>
+                        <Label>Description:</Label>
+                        <Input
+                            type="text"
+                            placeholder="Enter Description"
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                        />
 
-                {issues.map((issue) => (
-                    <Card key={issue._id}>
-                        <CardHeader>
-                            <CardTitle>{issue.title}</CardTitle>
-                            <CardAction>
-                                <Button onClick={() => handleStatus(issue)}>
-                                    {issue.status}
-                                </Button>
-                            </CardAction>
-                        </CardHeader>
+                        <Button type="submit" variant="destructive">
+                            {editing ? "Update" : "Add"}
+                        </Button>
+                    </form>
 
-                        <CardContent>
-                            <p>Category: {issue.category}</p>
-                            <p>Location: {issue.location}</p>
-                            <p>Priority: {issue.priority}</p>
-                            <p>Description: {issue.description}</p>
+                    {issues.map((issue) => (
+                        <Card key={issue._id}>
+                            <CardHeader>
+                                <CardTitle>{issue.title}</CardTitle>
 
-                            <Button
-                                variant="outline"
-                                onClick={() => handleEdit(issue)}
-                            >
-                                Edit ✏️
-                            </Button>
+                                {isAdmin && (
+                                    <CardAction>
+                                        <Button onClick={() => handleStatus(issue)}>
+                                            {issue.status}
+                                        </Button>
+                                    </CardAction>
+                                )}
+                            </CardHeader>
 
-                            <Button
-                                variant="destructive"
-                                onClick={() => handleDelete(issue._id)}
-                            >
-                                Delete 🗑️
-                            </Button>
-                        </CardContent>
-                    </Card>
-                ))}
+                            <CardContent>
+                                <p>Category: {issue.category}</p>
+                                <p>Location: {issue.location}</p>
+                                <p>Priority: {issue.priority}</p>
+                                <p>Description: {issue.description}</p>
 
-            </main>
+                                {isAdmin && (
+                                    <>
+                                        <Button
+                                            variant="outline"
+                                            onClick={() => handleEdit(issue)}
+                                        >
+                                            Edit ✏️
+                                        </Button>
+
+                                        <Button
+                                            variant="destructive"
+                                            onClick={() => handleDelete(issue._id)}
+                                        >
+                                            Delete 🗑️
+                                        </Button>
+                                    </>
+                                )}
+                            </CardContent>
+                        </Card>
+                    ))}
+
+                </main>
+            </div>
         </div>
-    </div>
-);
+    );
+};
 
-}
-
-export default IssueApi
+export default IssueApi;

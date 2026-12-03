@@ -9,12 +9,14 @@ const {
     deleteIssue
 } = require('../controllers/issueController');
 
+const { protect, adminOnly } = require('../middleware/AuthMiddleware');
+
 const issueRouter = express.Router();
 
-issueRouter.get('/', getIssue);
-issueRouter.get('/:id', getIssueById);
-issueRouter.post('/', createIssue);
-issueRouter.put('/:id', editIssue);
-issueRouter.delete('/:id', deleteIssue);
+issueRouter.get('/', protect, getIssue);
+issueRouter.get('/:id', protect, getIssueById);
+issueRouter.post('/', protect, createIssue);
+issueRouter.put('/:id', protect, adminOnly, editIssue);
+issueRouter.delete('/:id', protect, adminOnly, deleteIssue);
 
 module.exports = issueRouter;
