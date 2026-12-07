@@ -28,6 +28,7 @@ const Login = () => {
           setMessage(res.data.message);
 
 localStorage.setItem('role', res.data.user.role);
+localStorage.setItem('isLoggedIn', 'true');
 
 navigate('/issue-api');
 

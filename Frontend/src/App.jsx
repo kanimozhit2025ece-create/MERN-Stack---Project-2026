@@ -16,13 +16,15 @@ import Notifications from './pages/Notifications';
 import Profile from './pages/Profile';
 import IssueDetails from './pages/IssueDetails';
 import IssueApi from './components/IssueApi';
-
+import ProtectedRoute from './auth/ProtectedRoute'
+import SocketConnection from './pages/SocketConnection';
 const App = () => {
     return (
         <Routes>
             <Route path="/" element={<Signup />} />
             <Route path="/login" element={<Login />} />
 
+              <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/departments" element={<DepartmentManagement />} />
             <Route path="/categories" element={<IssueCategories />} />
@@ -36,6 +38,8 @@ const App = () => {
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/issue-api" element={<IssueApi />} />
             <Route path="/profile" element={<Profile />} />
+             <Route path="/socket" element={<SocketConnection />} />
+                </Route>
         </Routes>
     );
 };

@@ -23,7 +23,6 @@ exports.getIssue = async(req, res, next) => {
 }
 
 
-
 exports.getIssueById = async(req, res, next) => {
     try {
         let issue;
@@ -54,43 +53,16 @@ exports.getIssueById = async(req, res, next) => {
 
 exports.createIssue = async(req, res, next) => {
     try {
-        const newIssue = new Issue(req.body);
-        const data = await newIssue.save();
-        res.status(201).json(data);
-    }
-    catch(err) {
-        next(err);
-    }
-}
-
-exports.editIssue = async(req, res, next) => {
-    try {
-        const data = await Issue.findByIdAndUpdate(req.params.id, req.body, {new:true});
-        res.status(200).json(data);
-    }
-    catch(err) {
-        next(err);
-    }
-}
-
-exports.deleteIssue = async(req, res, next) => {
-    try {
-        await Issue.findByIdAndDelete(req.params.id);
-        res.status(200).json({
-            message: "Issue Deleted Successfully"
-        });
-    }
-    catch(err) {
-        next(err);
-    }
-}
-
-
-exports.createIssue = async(req, res, next) => {
-    try {
         const newIssue = await Issue.create({
             ...req.body,
             user: req.user.id
+        });
+
+        const { io } = require('../server');
+
+        io.to('admins').emit('newIssue', {
+            message: 'A new issue has been reported',
+            issue: newIssue
         });
 
         res.status(201).json(newIssue);
@@ -100,3 +72,49 @@ exports.createIssue = async(req, res, next) => {
     }
 }
 
+
+exports.editIssue = async(req, res, next) => {
+    try {
+        const oldIssue = await Issue.findById(req.params.id);
+
+        if(!oldIssue) {
+            return res.status(404).json({
+                message: "Issue Not Found"
+            });
+        }
+
+        const data = await Issue.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            {new:true}
+        );
+
+        const { io } = require('../server');
+
+        if(oldIssue.status !== data.status) {
+            io.to(oldIssue.user.toString()).emit('issueStatusUpdated', {
+                message: 'Your issue status has been updated',
+                issue: data
+            });
+        }
+
+        res.status(200).json(data);
+    }
+    catch(err) {
+        next(err);
+    }
+}
+
+
+exports.deleteIssue = async(req, res, next) => {
+    try {
+        await Issue.findByIdAndDelete(req.params.id);
+
+        res.status(200).json({
+            message: "Issue Deleted Successfully"
+        });
+    }
+    catch(err) {
+        next(err);
+    }
+}
