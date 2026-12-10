@@ -63,6 +63,6 @@ module.exports.io = io;
 const PORT = process.env.PORT || 3010;
 
 
-server.listen(PORT, () => {
+server.listen(PORT,'0.0.0.0', () => {
     console.log(`Server running on Port http://localhost:${PORT}`);
 });

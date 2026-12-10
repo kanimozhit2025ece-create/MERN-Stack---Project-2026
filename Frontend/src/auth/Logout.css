@@ -1,0 +1,32 @@
+
+div:has(> h2) {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f6fb;
+    gap: 20px;
+}
+
+div:has(> h2) h2 {
+    color: #1e293b;
+    font-size: 28px;
+    margin: 0;
+}
+
+div:has(> h2) button {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+div:has(> h2) button:hover {
+    background-color: #b91c1c;
+    transform: translateY(-2px);
+}

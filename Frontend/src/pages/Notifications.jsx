@@ -1,32 +1,77 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import './Notifications.css';
 
 const Notifications = () => {
+    const [notifications, setNotifications] = useState([]);
+
+    useEffect(() => {
+        const fetchNotifications = async () => {
+            try {
+                const response = await axios.get(
+                    'http://localhost:3010/notification/',
+                    { withCredentials: true }
+                );
+
+                setNotifications(response.data);
+            }
+            catch(err) {
+                console.log("Notification Error:", err);
+            }
+        };
+
+        fetchNotifications();
+    }, []);
+
+    const handleMarkAsRead = async (id) => {
+        try {
+            await axios.put(
+                `http://localhost:3010/notification/${id}/read`,
+                {},
+                { withCredentials: true }
+            );
+
+            setNotifications((prev) =>
+                prev.map((item) =>
+                    item._id === id
+                        ? { ...item, isRead: true }
+                        : item
+                )
+            );
+        }
+        catch(err) {
+            console.log("Mark As Read Error:", err);
+        }
+    };
+
     return (
         <div className="notification-page">
-
             <h1>Notifications</h1>
             <p>View your latest updates and alerts</p>
 
-            <div className="notification">
-                <h3>Issue Submitted</h3>
-                <p>Your road damage complaint has been submitted successfully.</p>
-                <small>Today</small>
-            </div>
+            {notifications.length === 0 ? (
+                <p>No notifications found</p>
+            ) : (
+                notifications.map((item) => (
+                    <div className="notification" key={item._id}>
+                        <h3>{item.type}</h3>
+                        <p>{item.message}</p>
 
-            <div className="notification">
-                <h3>Status Updated</h3>
-                <p>Your water leakage complaint is now In Progress.</p>
-                <small>Yesterday</small>
-            </div>
+                        <small>
+                            {new Date(item.createdAt).toLocaleString()}
+                        </small>
 
-            <div className="notification">
-                <h3>Issue Resolved</h3>
-                <p>Your street light complaint has been resolved.</p>
-                <small>2 days ago</small>
-            </div>
-
+                        {item.isRead ? (
+                            <p>Read</p>
+                        ) : (
+                            <button onClick={() => handleMarkAsRead(item._id)}>
+                                Mark as Read
+                            </button>
+                        )}
+                    </div>
+                ))
+            )}
         </div>
     );
 };

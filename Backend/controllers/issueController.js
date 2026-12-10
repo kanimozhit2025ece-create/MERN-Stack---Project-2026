@@ -1,5 +1,7 @@
 
 const Issue = require('../models/Issue');
+const Notification = require('../models/Notification');
+const User = require('../models/User');
 
 
 exports.getIssue = async(req, res, next) => {
@@ -20,7 +22,7 @@ exports.getIssue = async(req, res, next) => {
     catch(err) {
         next(err);
     }
-}
+};
 
 
 exports.getIssueById = async(req, res, next) => {
@@ -48,7 +50,7 @@ exports.getIssueById = async(req, res, next) => {
     catch(err) {
         next(err);
     }
-}
+};
 
 
 exports.createIssue = async(req, res, next) => {
@@ -58,6 +60,23 @@ exports.createIssue = async(req, res, next) => {
             user: req.user.id
         });
 
+        const admins = await User.find({
+            role: 'admin'
+        });
+
+        console.log("Admin Count:", admins.length);
+
+        const notifications = admins.map((admin) => ({
+            recipient: admin._id,
+            message: 'A new issue has been reported: ' + newIssue.title,
+            issue: newIssue._id,
+            type: 'New Issue'
+        }));
+
+        if(notifications.length > 0) {
+            await Notification.insertMany(notifications);
+        }
+
         const { io } = require('../server');
 
         io.to('admins').emit('newIssue', {
@@ -65,12 +84,16 @@ exports.createIssue = async(req, res, next) => {
             issue: newIssue
         });
 
-        res.status(201).json(newIssue);
+        res.status(201).json({
+            message: "Issue Created Successfully",
+            issue: newIssue,
+            notificationCount: notifications.length
+        });
     }
     catch(err) {
         next(err);
     }
-}
+};
 
 
 exports.editIssue = async(req, res, next) => {
@@ -86,12 +109,20 @@ exports.editIssue = async(req, res, next) => {
         const data = await Issue.findByIdAndUpdate(
             req.params.id,
             req.body,
-            {new:true}
+            {new: true}
         );
 
-        const { io } = require('../server');
-
         if(oldIssue.status !== data.status) {
+
+            await Notification.create({
+                recipient: oldIssue.user,
+                message: 'Your issue status has been updated to ' + data.status,
+                issue: data._id,
+                type: 'Status Updated'
+            });
+
+            const { io } = require('../server');
+
             io.to(oldIssue.user.toString()).emit('issueStatusUpdated', {
                 message: 'Your issue status has been updated',
                 issue: data
@@ -103,12 +134,18 @@ exports.editIssue = async(req, res, next) => {
     catch(err) {
         next(err);
     }
-}
+};
 
 
 exports.deleteIssue = async(req, res, next) => {
     try {
-        await Issue.findByIdAndDelete(req.params.id);
+        const issue = await Issue.findByIdAndDelete(req.params.id);
+
+        if(!issue) {
+            return res.status(404).json({
+                message: "Issue Not Found"
+            });
+        }
 
         res.status(200).json({
             message: "Issue Deleted Successfully"
@@ -117,4 +154,4 @@ exports.deleteIssue = async(req, res, next) => {
     catch(err) {
         next(err);
     }
-}
+};
