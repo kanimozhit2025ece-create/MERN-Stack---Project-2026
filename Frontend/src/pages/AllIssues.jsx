@@ -1,5 +1,6 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './AllIssues.css';
 
@@ -7,70 +8,118 @@ const AllIssues = () => {
 
     const navigate = useNavigate();
 
-    const issues = [
-        {
-            id: 1,
-            title: 'Road Damage',
-            location: 'Coimbatore',
-            category: 'Road',
-            priority: 'High',
-            status: 'Pending',
-            description: 'Road is damaged and needs immediate repair.'
-        },
-        {
-            id: 2,
-            title: 'Water Leakage',
-            location: 'Gudalur',
-            category: 'Water Supply',
-            priority: 'Medium',
-            status: 'In Progress',
-            description: 'Water is leaking from the main supply pipe.'
-        },
-        {
-            id: 3,
-            title: 'Street Light Failure',
-            location: 'Ooty',
-            category: 'Electricity',
-            priority: 'Low',
-            status: 'Resolved',
-            description: 'Street light is not working properly.'
-        },
-        {
-            id: 4,
-            title: 'Insufficient Water-Supply',
-            location: 'Chennai',
-            category: 'Water Supply',
-            priority: 'High',
-            status: 'Pending',
-            description: 'Residents are facing water shortage.'
+    const [issues, setIssues] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    const API = 'https://mern-stack-project-2026.onrender.com/issue/';
+
+    const role = localStorage.getItem('role');
+    const isAdmin = role === 'admin';
+
+    const fetchIssues = async () => {
+        try {
+            const res = await axios.get(API, {
+                withCredentials: true
+            });
+
+            setIssues(res.data);
+
+        } catch (err) {
+            console.log("Issue Fetch Error:", err.response?.data || err.message);
+        } finally {
+            setLoading(false);
         }
-    ];
+    };
+
+    useEffect(() => {
+        fetchIssues();
+    }, []);
+
+    const handleDelete = async (id) => {
+        const confirmDelete = window.confirm("Are you sure you want to delete this issue?");
+
+        if (!confirmDelete) return;
+
+        try {
+            await axios.delete(`${API}${id}`, {
+                withCredentials: true
+            });
+
+            fetchIssues();
+
+        } catch (err) {
+            console.log("Delete Error:", err.response?.data || err.message);
+        }
+    };
+
+    const handleStatus = async (issue) => {
+        const newStatus =
+            issue.status === "Pending" ? "In Progress" :
+            issue.status === "In Progress" ? "Resolved" :
+            "Pending";
+
+        try {
+            await axios.put(`${API}${issue._id}`, {
+                status: newStatus
+            }, {
+                withCredentials: true
+            });
+
+            fetchIssues();
+
+        } catch (err) {
+            console.log("Status Update Error:", err.response?.data || err.message);
+        }
+    };
+
+    if (loading) {
+        return <h2>Loading Issues...</h2>;
+    }
 
     return (
         <div className="all-issues">
 
             <h1>All Issues</h1>
+            <p>View reported infrastructure issues</p>
 
-            <div className="issue-container">
+            {issues.length === 0 ? (
+                <p>No issues found.</p>
+            ) : (
+                <div className="issue-container">
 
-                {issues.map((issue) => (
-                    <div className="issue" key={issue.id}>
+                    {issues.map((issue) => (
+                        <div className="issue" key={issue._id}>
 
-                        <h3>{issue.title}</h3>
-                        <p>Location: {issue.location}</p>
-                        <p>Category: {issue.category}</p>
-                        <p>Status: {issue.status}</p>
+                            <h3>{issue.title}</h3>
 
-                        <button onClick={() =>
-                            navigate('/issue-details', { state: issue })
-                        }>
-                            View Details
-                        </button>
+                            <p>Location: {issue.location}</p>
+                            <p>Category: {issue.category}</p>
+                            <p>Priority: {issue.priority}</p>
+                            <p>Status: {issue.status}</p>
 
-                    </div>
-                ))}
+                            <button onClick={() =>
+                                navigate('/issue-details', { state: issue })
+                            }>
+                                View Details
+                            </button>
 
-            </div>
+                            {isAdmin && (
+                                <>
+                                    <button onClick={() => handleStatus(issue)}>
+                                        Update Status
+                                    </button>
+
+                                    <button onClick={() => handleDelete(issue._id)}>
+                                        Delete
+                                    </button>
+                                </>
+                            )}
+
+                        </div>
+                    ))}
+
+                </div>
+            )}
 
         </div>
     );

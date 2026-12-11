@@ -1,10 +1,9 @@
-import Navbar from '../components/Navbar';
-import Sidebar from '../components/Sidebar';
+
 import SystemBanner from '../components/SystemBanner';
 import IssueCard from '../components/IssueCard';
 import './Dashboard.css';
 
-const Dashboard=() =>{
+const Dashboard = () => {
 
     const issues = [
         {
@@ -31,7 +30,7 @@ const Dashboard=() =>{
             priority: 'Low',
             status: 'Resolved'
         },
-         {
+        {
             id: 4,
             title: 'Insufficient Water-Supply',
             location: 'Chennai',
@@ -44,69 +43,60 @@ const Dashboard=() =>{
     return (
         <div className="dashboard">
 
-        <Navbar />
+            <main className="dashboard-main">
 
-       <div className="dashboard-layout">
+                <div className="dashboard-heading">
+                    <h1>Dashboard</h1>
+                    <p>Public Infrastructure Issue Overview</p>
+                </div>
 
-        <Sidebar />
+                <SystemBanner />
 
-        <main className="dashboard-main">
-    <div className="dashboard-heading">
-     <h1>Dashboard</h1>
-     <p>Public Infrastructure Issue Overview</p>
-    </div>
+                <div className="stats-container">
 
-       <SystemBanner />
+                    <div className="stat-card">
+                        <h3>Total Issues</h3>
+                        <h2>125</h2>
+                    </div>
 
-    
+                    <div className="stat-card">
+                        <h3>Pending Issues</h3>
+                        <h2>45</h2>
+                    </div>
 
-    <div className="stats-container">
+                    <div className="stat-card">
+                        <h3>In Progress</h3>
+                        <h2>30</h2>
+                    </div>
 
-     <div className="stat-card">
-     <h3>Total Issues</h3>
-     <h2>125</h2>
-    </div>
+                    <div className="stat-card">
+                        <h3>Resolved Issues</h3>
+                        <h2>50</h2>
+                    </div>
 
-    <div className="stat-card">
-    <h3>Pending Issues</h3>
-     <h2>45</h2>
-     </div>
+                </div>
 
-    <div className="stat-card">
-     <h3>In Progress</h3>
-    <h2>30</h2>
-    </div>
- <div className="stat-card">
-<h3>Resolved Issues</h3>
- <h2>50</h2>
-</div>
+                <h2 className="section-title">
+                    Recent Infrastructure Issues
+                </h2>
 
-</div>
+                <div className="issues-container">
+                    {issues.map((issue) => (
+                        <IssueCard
+                            key={issue.id}
+                            title={issue.title}
+                            location={issue.location}
+                            category={issue.category}
+                            priority={issue.priority}
+                            status={issue.status}
+                        />
+                    ))}
+                </div>
 
-<h2 className="section-title">
-Recent Infrastructure Issues
-</h2>
+            </main>
 
-<div className="issues-container">
-
-{issues.map((issue) => (
-<IssueCard
-   key={issue.id}
-       title={issue.title}
-        location={issue.location}
-        category={issue.category}
-        priority={issue.priority}
-        status={issue.status}
-        />
-        ))}
-
-     </div>
-
-    </main>
-
-    </div>
-    </div>
-            );
-}
+        </div>
+    );
+};
 
 export default Dashboard;

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import './Login.css';
+
 const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -25,12 +26,12 @@ const Login = () => {
                 }
             );
 
-          setMessage(res.data.message);
+            setMessage(res.data.message);
 
-localStorage.setItem('role', res.data.user.role);
-localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('role', res.data.user.role);
+            localStorage.setItem('isLoggedIn', 'true');
 
-navigate('/issue-api');
+            navigate('/dashboard');
 
         } catch (err) {
             setMessage(
