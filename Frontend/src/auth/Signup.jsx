@@ -37,7 +37,7 @@ function Signup() {
 
         try {
             const res = await axios.post(
-                'http://https://mern-stack-project-2026.onrender.com/api/signup',
+                'https://mern-stack-project-2026.onrender.com/api/signup',
                 {
                     email: formData.email,
                     password: formData.password

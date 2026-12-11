@@ -11,7 +11,7 @@ const Logout = () => {
     const handleLogout = async () => {
         try {
             await axios.post(
-                'http://https://mern-stack-project-2026.onrender.com/api/logout',
+                'https://mern-stack-project-2026.onrender.com/api/logout',
                 {},
                 {
                     withCredentials: true

@@ -24,7 +24,7 @@ const IssueApi = () => {
     const [description, setDescription] = useState("");
     const [editing, setEditing] = useState(false);
 
-    const API = `http://https://mern-stack-project-2026.onrender.com/issue/`;
+    const API = `https://mern-stack-project-2026.onrender.com/issue/`;
 
     const role = localStorage.getItem('role');
     const isAdmin = role === 'admin';

@@ -11,7 +11,7 @@ const Notifications = () => {
         const fetchNotifications = async () => {
             try {
                 const response = await axios.get(
-                    'http://https://mern-stack-project-2026.onrender.com/notification/',
+                    'https://mern-stack-project-2026.onrender.com/notification/',
                     { withCredentials: true }
                 );
 
@@ -24,7 +24,7 @@ const Notifications = () => {
 
         fetchNotifications();
 
-        const socket = io('http://https://mern-stack-project-2026.onrender.com', {
+        const socket = io('https://mern-stack-project-2026.onrender.com', {
             withCredentials: true
         });
 
@@ -47,7 +47,7 @@ const Notifications = () => {
     const handleMarkAsRead = async (id) => {
         try {
             await axios.put(
-                `http://https://mern-stack-project-2026.onrender.com/notification/${id}/read`,
+                `https://mern-stack-project-2026.onrender.com/notification/${id}/read`,
                 {},
                 { withCredentials: true }
             );
