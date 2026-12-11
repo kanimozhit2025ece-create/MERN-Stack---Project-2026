@@ -15,7 +15,7 @@ const PriorityIssues = () => {
         const fetchIssues = async () => {
             try {
                 const response = await axios.get(
-                    'http://localhost:3010/issue/',
+                    'http://https://mern-stack-project-2026.onrender.com/issue/',
                     {
                         withCredentials: true
                     }

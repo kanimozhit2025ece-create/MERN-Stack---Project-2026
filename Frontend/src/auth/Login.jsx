@@ -15,7 +15,7 @@ const Login = () => {
 
         try {
             const res = await axios.post(
-                'http://localhost:3010/api/login',
+                'http://https://mern-stack-project-2026.onrender.com/api/login',
                 {
                     email: email,
                     password: password

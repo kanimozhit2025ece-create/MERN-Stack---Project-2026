@@ -10,7 +10,7 @@ const Notifications = () => {
         const fetchNotifications = async () => {
             try {
                 const response = await axios.get(
-                    'http://localhost:3010/notification/',
+                    'http://https://mern-stack-project-2026.onrender.com/notification/',
                     { withCredentials: true }
                 );
 
@@ -27,7 +27,7 @@ const Notifications = () => {
     const handleMarkAsRead = async (id) => {
         try {
             await axios.put(
-                `http://localhost:3010/notification/${id}/read`,
+                `http://https://mern-stack-project-2026.onrender.com/notification/${id}/read`,
                 {},
                 { withCredentials: true }
             );
