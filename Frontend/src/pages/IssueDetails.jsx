@@ -30,7 +30,7 @@ const IssueDetails = () => {
 
                 <h2>{issue.title}</h2>
 
-                <p>Issue ID: {issue._id}</p>
+                <p>Issue ID: {issue?._id || issue?.id || 'ID Not Available'}</p>
                 <p>Location: {issue.location}</p>
                 <p>Category: {issue.category}</p>
                 <p>Priority: {issue.priority}</p>

@@ -98,7 +98,12 @@ const AllIssues = () => {
                             <p>Status: {issue.status}</p>
 
                             <button onClick={() =>
-                                navigate('/issue-details', { state: issue })
+                                navigate('/issue-details', {
+                                    state: {
+                                        ...issue,
+                                        _id: issue._id
+                                    }
+                                })
                             }>
                                 View Details
                             </button>
