@@ -9,6 +9,7 @@ import {
     BarElement,
     BarController,
     ArcElement,
+    DoughnutController,
     Title,
     Tooltip,
     Legend
@@ -21,11 +22,11 @@ ChartJS.register(
     BarElement,
     BarController,
     ArcElement,
+    DoughnutController,
     Title,
     Tooltip,
     Legend
 );
-
 const Analytics = () => {
     const [issues, setIssues] = useState([]);
     const [loading, setLoading] = useState(true);
