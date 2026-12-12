@@ -5,11 +5,13 @@ import './Navbar.css';
 const Navbar = () => {
     const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
     const role = localStorage.getItem('role') || 'User';
+    const email = localStorage.getItem('email') || '';
 
     return (
         <nav className="navbar">
+
             <div className="nav-logo">
-                <h2>PublicInfra</h2>
+                <h1>PublicInfra</h1>
             </div>
 
             {isLoggedIn ? (
@@ -22,16 +24,29 @@ const Navbar = () => {
                     </div>
 
                     <div className="nav-menu">
+
                         <Link to="/notifications" title="Notifications">
                             🔔
                         </Link>
 
                         <Link to="/profile" className="nav-user">
-                            <div className="user-avatar">U</div>
-                            <span>{role}</span>
+                            <div className="user-avatar">
+                                {email.charAt(0).toUpperCase() || 'U'}
+                            </div>
+
+                            <div className="nav-user-details">
+                                <span className="nav-user-email">
+                                    {email}
+                                </span>
+
+                                <span className="nav-user-role">
+                                    {role}
+                                </span>
+                            </div>
                         </Link>
 
                         <Link to="/logout">Logout</Link>
+
                     </div>
                 </>
             ) : (
@@ -40,6 +55,7 @@ const Navbar = () => {
                     <Link to="/">Signup</Link>
                 </div>
             )}
+
         </nav>
     );
 };

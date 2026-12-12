@@ -1,10 +1,12 @@
 
 import React, { useState } from 'react';
 import axios from 'axios';
+import '../pages/ReportIssue.css';
 import { Label } from './ui/label';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+
 
 const IssueApi = () => {
 

@@ -1,13 +1,7 @@
 
-* {
-    margin: 0;
-    padding: 0;
+.signup-container,
+.signup-container * {
     box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f1f4f9;
 }
 
 .signup-container {
@@ -16,6 +10,8 @@ body {
     justify-content: center;
     align-items: center;
     padding: 30px 15px;
+    background: #f1f4f9;
+    font-family: Arial, sans-serif;
 }
 
 .signup-card {
@@ -98,4 +94,11 @@ body {
     color: red;
     font-size: 13px;
     margin-top: 10px;
+}
+
+@media (max-width: 500px) {
+    .signup-card {
+        width: 92%;
+        padding: 25px;
+    }
 }

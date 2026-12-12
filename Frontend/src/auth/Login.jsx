@@ -28,9 +28,9 @@ const Login = () => {
 
             setMessage(res.data.message);
 
-            localStorage.setItem('role', res.data.user.role);
-            localStorage.setItem('isLoggedIn', 'true');
-
+          localStorage.setItem('role', res.data.user.role);
+localStorage.setItem('email', res.data.user.email);
+localStorage.setItem('isLoggedIn', 'true');
             navigate('/dashboard');
 
         } catch (err) {

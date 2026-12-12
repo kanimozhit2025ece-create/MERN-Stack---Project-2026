@@ -1,225 +1,202 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+
+/* ==================================
+   DASHBOARD - FIXED CSS
+================================== */
 
 .dashboard {
-    min-height: 100vh;
+    width: 100%;
+    min-height: 100%;
     background: #628ecf;
     font-family: Arial, sans-serif;
 }
 
-.navbar {
-    height: 65px;
-    background: #172554;
-    color: rgb(255, 255, 255);
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    padding: 0 25px;
-    gap:25px;
-    
-}
-
-.nav-user {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: white;
-}
-.nav-menu {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    color: white;
-}
-
-.nav-menu a {
-    text-decoration: none;
-    color: white;
-    font-size: 15px;
-    white-space: nowrap;
-}
-
-.user-avatar {
-    background: white;
-    color: #172554;
-    border-radius: 50%;
-    padding: 10px;
-}
-
-.dashboard-layout {
-    display: flex;
-    min-height: calc(100vh - 65px);
-}
-
-.sidebar {
-    width: 230px;
-    background: #1e293b;
-    color: white;
-    padding: 25px 15px;
-}
-
-.sidebar h3 {
-    margin-bottom: 20px;
-}
-
-.sidebar ul {
-    list-style: none;
-}
-
-.sidebar li {
-    padding: 13px;
-    cursor: pointer;
-}
-
-.sidebar li:hover,
-.sidebar li.active {
-    background: #334155;
-    border-radius: 5px;
-}
-
-.sidebar-bottom {
-    margin-top: 40px;
-    line-height: 2.5;
-}
-
-.dashboard-main {
-    flex: 1;
-    padding: 25px;
+.dashboard .dashboard-main {
+    width: 100%;
     min-width: 0;
+    padding: 24px;
+    box-sizing: border-box;
 }
 
-.system-banner {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    display:flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 25px;
-    flex-wrap: wrap;
-    align-items: center;
+/* Dashboard Heading */
+
+.dashboard .dashboard-heading {
+    padding: 20px 24px;
+    margin-bottom: 0;
 }
 
-.system-info {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    align-items: center;
+.dashboard .dashboard-heading h1 {
+    color: #111827;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
 }
 
-.dashboard-heading {
-    margin-bottom: 20px;
-}
-
-.dashboard-heading p {
-    color: #945d2a;
+.dashboard .dashboard-heading p {
+    color: #64748b;
     margin-top: 5px;
 }
 
-.stats-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+/* System Banner */
+
+.dashboard .system-banner {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 15px;
+    margin-bottom: 24px;
+}
+
+.dashboard .system-banner h3 {
+    margin-bottom: 10px;
+}
+
+.dashboard .system-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Statistics */
+
+.dashboard .stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
     margin-bottom: 30px;
 }
 
-.stat-card,
-.issue-card {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px #00000010;
+.dashboard .stat-card {
+    background: #ffffff;
+    min-height: 155px;
+    padding: 25px 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
-.stat-card h3 {
+.dashboard .stat-card h3 {
     color: #64748b;
     font-size: 15px;
+    margin-bottom: 12px;
 }
 
-.stat-card h2 {
-    margin-top: 12px;
+.dashboard .stat-card h2 {
     color: #172554;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
 }
 
-.section-title {
-    margin-bottom: 15px;
+/* Recent Issues */
+
+.dashboard .section-title {
+    color: #111827;
+    font-size: 22px;
+    margin-bottom: 16px;
 }
 
-.issues-container {
+.dashboard .issues-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
 }
 
-.issue-header,
-.issue-footer {
+.dashboard .issue-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+    min-width: 0;
+}
+
+.dashboard .issue-header,
+.dashboard .issue-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
 }
 
-.issue-card p {
+.dashboard .issue-header h3 {
+    color: #111827;
+    font-size: 18px;
+}
+
+.dashboard .issue-card p {
     margin-top: 12px;
     color: #64748b;
+    font-size: 15px;
 }
 
-.priority {
-    padding: 5px 10px;
-    border-radius: 5px;
+.dashboard .priority {
+    padding: 6px 10px;
+    border-radius: 6px;
     font-size: 12px;
+    white-space: nowrap;
 }
 
-.priority.high {
+.dashboard .priority.high {
     background: #fee2e2;
     color: #b91c1c;
 }
 
-.priority.medium {
+.dashboard .priority.medium {
     background: #fef3c7;
     color: #92400e;
 }
 
-.priority.low {
+.dashboard .priority.low {
     background: #dcfce7;
     color: #166534;
 }
 
-.issue-footer {
+.dashboard .priority.normal {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.dashboard .issue-footer {
     margin-top: 18px;
 }
 
+/* Responsive */
 
-
-/* Responsive design */
-
-@media (max-width: 900px) {
-    .stats-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .issues-container {
-        grid-template-columns: 1fr;
+@media (max-width: 1000px) {
+    .dashboard .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 600px) {
-    .sidebar {
-        width: 150px;
-    }
-
-    .dashboard-main {
+    .dashboard .dashboard-main {
         padding: 12px;
     }
 
-    .stats-container {
+    .dashboard .issues-container {
         grid-template-columns: 1fr;
     }
 
-    .system-banner {
+    .dashboard .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard .system-banner {
         flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 380px) {
+    .dashboard .stats-container {
+        grid-template-columns: 1fr;
     }
 }

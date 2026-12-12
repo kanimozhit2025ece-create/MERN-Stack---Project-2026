@@ -1,47 +1,106 @@
 
 .profile-page {
+    width: 100%;
+    min-height: 100%;
     padding: 25px;
+    box-sizing: border-box;
     background: #f4f6f9;
-    min-height: 100vh;
 }
 
 .profile-page h1 {
     color: #172554;
+    margin-bottom: 8px;
 }
 
-.profile-page p {
+.profile-page > p {
     color: #64748b;
 }
 
-.profile-page form {
-    background: white;
-    padding: 25px;
-    margin-top: 20px;
-    max-width: 500px;
-    border-radius: 8px;
-}
-
-.profile-page label {
-    display: block;
-    margin-top: 15px;
-    color: #334155;
-}
-
-.profile-page input {
+.profile-card {
     width: 100%;
-    padding: 10px;
-    margin-top: 8px;
-    border: 1px solid #cbd5e1;
-    border-radius: 5px;
+    max-width: 550px;
+    margin-top: 25px;
+    padding: 30px;
     box-sizing: border-box;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    text-align: center;
 }
 
-.profile-page button {
-    margin-top: 20px;
-    padding: 12px 20px;
+.profile-avatar {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.profile-card h2 {
+    color: #172554;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.profile-role {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 5px 15px;
+    border-radius: 20px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+.profile-details {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.profile-detail {
+    padding: 15px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.profile-detail label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.profile-detail p {
+    margin-top: 7px;
+    color: #172554;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.profile-back {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 11px 20px;
     background: #1d4ed8;
     color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.profile-back:hover {
+    background: #1e40af;
+}
+
+@media (max-width: 600px) {
+    .profile-page {
+        padding: 12px;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
 }

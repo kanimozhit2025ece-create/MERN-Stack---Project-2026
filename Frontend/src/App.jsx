@@ -11,9 +11,11 @@ import AllIssues from './pages/AllIssues';
 import PriorityIssues from './pages/PriorityIssues';
 import Notifications from './pages/Notifications';
 import IssueDetails from './pages/IssueDetails';
+import Analytics from './pages/Analytics';
 
 import IssueApi from './components/IssueApi';
 import MainLayout from './layout/MainLayout';
+import Profile from './pages/Profile';
 
 const App = () => {
     return (
@@ -59,7 +61,18 @@ const App = () => {
                         <IssueApi />
                     </MainLayout>
                 } />
+
+                <Route path="/analytics" element={
+                    <MainLayout>
+                        <Analytics />
+                    </MainLayout>
+                } />
             </Route>
+               <Route path="/profile" element={
+           <MainLayout>
+               <Profile />
+             </MainLayout>
+             } />
         </Routes>
     );
 };

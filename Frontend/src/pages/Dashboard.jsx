@@ -1,44 +1,55 @@
 
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import SystemBanner from '../components/SystemBanner';
 import IssueCard from '../components/IssueCard';
 import './Dashboard.css';
 
 const Dashboard = () => {
 
-    const issues = [
-        {
-            id: 1,
-            title: 'Road Damage',
-            location: 'Coimbatore',
-            category: 'Road',
-            priority: 'High',
-            status: 'Pending'
-        },
-        {
-            id: 2,
-            title: 'Water Leakage',
-            location: 'Gudalur',
-            category: 'Water Supply',
-            priority: 'Medium',
-            status: 'In Progress'
-        },
-        {
-            id: 3,
-            title: 'Street Light Failure',
-            location: 'Ooty',
-            category: 'Electricity',
-            priority: 'Low',
-            status: 'Resolved'
-        },
-        {
-            id: 4,
-            title: 'Insufficient Water-Supply',
-            location: 'Chennai',
-            category: 'Water Supply',
-            priority: 'High',
-            status: 'Pending'
-        }
-    ];
+    const [issues, setIssues] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    const API = 'https://mern-stack-project-2026.onrender.com/issue/';
+
+    useEffect(() => {
+        const fetchIssues = async () => {
+            try {
+                const res = await axios.get(API, {
+                    withCredentials: true
+                });
+
+                setIssues(res.data);
+            } catch (err) {
+                console.log(
+                    'Dashboard Fetch Error:',
+                    err.response?.data || err.message
+                );
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchIssues();
+    }, []);
+
+    const totalIssues = issues.length;
+
+    const pendingIssues = issues.filter(
+        issue => issue.status === 'Pending'
+    ).length;
+
+    const inProgressIssues = issues.filter(
+        issue => issue.status === 'In Progress'
+    ).length;
+
+    const resolvedIssues = issues.filter(
+        issue => issue.status === 'Resolved'
+    ).length;
+
+    const recentIssues = [...issues]
+        .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
+        .slice(0, 4);
 
     return (
         <div className="dashboard">
@@ -56,22 +67,22 @@ const Dashboard = () => {
 
                     <div className="stat-card">
                         <h3>Total Issues</h3>
-                        <h2>125</h2>
+                        <h2>{loading ? '...' : totalIssues}</h2>
                     </div>
 
                     <div className="stat-card">
                         <h3>Pending Issues</h3>
-                        <h2>45</h2>
+                        <h2>{loading ? '...' : pendingIssues}</h2>
                     </div>
 
                     <div className="stat-card">
                         <h3>In Progress</h3>
-                        <h2>30</h2>
+                        <h2>{loading ? '...' : inProgressIssues}</h2>
                     </div>
 
                     <div className="stat-card">
                         <h3>Resolved Issues</h3>
-                        <h2>50</h2>
+                        <h2>{loading ? '...' : resolvedIssues}</h2>
                     </div>
 
                 </div>
@@ -80,18 +91,24 @@ const Dashboard = () => {
                     Recent Infrastructure Issues
                 </h2>
 
-                <div className="issues-container">
-                    {issues.map((issue) => (
-                        <IssueCard
-                            key={issue.id}
-                            title={issue.title}
-                            location={issue.location}
-                            category={issue.category}
-                            priority={issue.priority}
-                            status={issue.status}
-                        />
-                    ))}
-                </div>
+                {loading ? (
+                    <p>Loading issues...</p>
+                ) : recentIssues.length === 0 ? (
+                    <p>No issues found.</p>
+                ) : (
+                    <div className="issues-container">
+                        {recentIssues.map((issue) => (
+                            <IssueCard
+                                key={issue._id}
+                                title={issue.title}
+                                location={issue.location}
+                                category={issue.category}
+                                priority={issue.priority}
+                                status={issue.status}
+                            />
+                        ))}
+                    </div>
+                )}
 
             </main>
 

@@ -1,46 +1,173 @@
 
+/* ===================================
+   REPORT ISSUE PAGE
+=================================== */
+
 .report-page {
-    padding: 25px;
-    background: #f4f6f9;
-    min-height: 100vh;
+    width: 100%;
+    min-height: calc(100vh - 70px);
+    padding: 30px;
+    background: #f4f7fc;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-.report-page h1 {
+/* Page Heading */
+
+.report-page .dashboard-heading {
+    background: #628ecf;
+    padding: 25px 30px;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 0;
+}
+
+.report-page .dashboard-heading h1 {
+    color: #172554;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.report-page .dashboard-heading p {
+    color: #ffffff;
+    font-size: 15px;
+}
+
+/* Form Card */
+
+.report-page [data-slot="card"] {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 10px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    border: 1px solid #e2e8f0;
+    overflow: visible;
+}
+
+/* Card Heading */
+
+.report-page [data-slot="card-header"] {
+    padding: 25px 25px 15px;
+}
+
+.report-page [data-slot="card-title"] {
+    font-size: 21px;
+    font-weight: 700;
     color: #172554;
 }
 
-.report-page p {
-    color: #64748b;
-}
+/* Form Layout */
 
 .report-page form {
-    background: white;
-    padding: 25px;
-    margin-top: 20px;
-    border-radius: 8px;
-    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 15px 25px;
 }
 
-.report-page input,
-.report-page select,
-.report-page textarea {
+/* Labels */
+
+.report-page form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 8px;
+}
+
+/* Input Fields */
+
+.report-page form input {
     width: 100%;
-    padding: 12px;
-    margin: 10px 0;
+    height: 44px;
+    padding: 10px 14px;
     border: 1px solid #cbd5e1;
-    border-radius: 5px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    outline: none;
     box-sizing: border-box;
+    transition: 0.2s ease;
 }
 
-.report-page textarea {
-    height: 100px;
+.report-page form input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
 }
 
-.report-page button {
-    padding: 12px 20px;
+.report-page form input::placeholder {
+    color: #94a3b8;
+}
+
+/* Submit Button */
+
+.report-page form button {
+    width: 100%;
+    min-height: 45px;
+    margin-top: 15px;
     background: #1d4ed8;
-    color: white;
+    color: #ffffff;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.report-page form button:hover {
+    background: #1e40af;
+    transform: translateY(-1px);
+}
+
+/* Success / Error Message */
+
+.report-page [data-slot="card-content"] > p {
+    padding: 12px;
+    margin: 5px 15px 15px;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .report-page {
+        padding: 15px;
+    }
+
+    .report-page .dashboard-heading {
+        padding: 20px;
+    }
+
+    .report-page [data-slot="card"] {
+        max-width: 100%;
+    }
+
+    .report-page [data-slot="card-header"] {
+        padding: 18px 15px;
+    }
+
+    .report-page form {
+        padding: 10px 5px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .report-page {
+        padding: 10px;
+    }
+
+    .report-page .dashboard-heading h1 {
+        font-size: 23px;
+    }
+
+    .report-page form input {
+        height: 42px;
+    }
 }
